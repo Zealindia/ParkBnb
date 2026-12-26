@@ -1,0 +1,33 @@
+[build]
+  command = "node scripts/make-config.js"
+  publish = "public"
+  functions = "netlify/functions"
+
+  [build.environment]
+    NODE_VERSION = "20"
+    # config.js intentionally contains PUBLIC keys (Supabase anon key + restricted Google browser key).
+    # Tell Netlify's secret scanner they are not secrets, otherwise the build is blocked.
+    SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL,SUPABASE_ANON_KEY,GOOGLE_MAPS_BROWSER_KEY,GOOGLE_MAP_ID,ADMIN_EMAIL,DEFAULT_LAT,DEFAULT_LNG"
+    SECRETS_SCAN_OMIT_PATHS = "public/config.js"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    # camera/compass/GPS are used by the live guide and navigation screens
+    Permissions-Policy = "camera=(self), geolocation=(self), accelerometer=(self), gyroscope=(self), magnetometer=(self)"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/config.js"
+  [headers.values]
+    Cache-Control = "no-cache"

@@ -1,0 +1,12 @@
+{
+  "name": "parkbnb",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ParkBnB — parking marketplace (Supabase + Netlify)",
+  "scripts": {
+    "build": "node scripts/make-config.js",
+    "dev": "node scripts/make-config.js && npx netlify dev",
+    "test": "node --test test/maps.test.js test/nav.test.js"
+  },
+  "engines": { "node": ">=18" }
+}
